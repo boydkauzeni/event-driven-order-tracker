@@ -1,0 +1,13 @@
+version: '3'
+services:
+  backend:
+    build: .
+    ports:
+      - '8000:8000'
+  webhook_listener:
+    image: python:3.10
+    volumes:
+      - ./tools:/tools
+    command: bash -c "pip install fastapi uvicorn && uvicorn tools.webhook_listener:app --host 0.0.0.0 --port 9000"
+    ports:
+      - '9000:9000'

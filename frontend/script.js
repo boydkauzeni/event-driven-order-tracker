@@ -1,0 +1,1 @@
+async function createOrder(){ const res=await fetch('/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_name:'User',product:'Item'})}); const data=await res.json(); document.getElementById('log').innerHTML+=`<p>Order created: ${data.order_id}</p>`;} 
